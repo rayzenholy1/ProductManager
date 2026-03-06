@@ -1,0 +1,34 @@
+﻿@model IEnumerable<ProductManager.Models.Product>
+
+<h2>Список продуктів</h2>
+
+<form asp-controller="Product" asp-action="Index" method="get">
+    <p>
+        Пошук за назвою: <input type="text" name="SearchString" />
+        <input type="submit" value="Шукати" class="btn btn-primary" />
+    </p>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Додати новий продукт</a>
+</p>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Назва</th>
+        <th>Ціна</th>
+        <th>Дії</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Name</td>
+            <td>@item.Price</td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Видалити</a>
+            </td>
+        </tr>
+    }
+</table>
